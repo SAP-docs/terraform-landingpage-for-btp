@@ -5,8 +5,8 @@
 // Orchestrates the daily statistics refresh. Every source is wrapped in its own
 // try/catch so one dead endpoint can't lose the other sources' data (the Python
 // predecessor aborted the whole run on any failure). Partial success still
-// commits+deploys; we only exit non-zero when EVERY source failed, so a single
-// dead endpoint doesn't block the deploy of the sources that did refresh.
+// is saved to the collection branch; we only exit non-zero when EVERY source
+// failed, so a single dead endpoint doesn't block the sources that did refresh.
 
 import { PROVIDERS, TOOLS, MODULES } from '../stats.config.mjs';
 import { fetchProvider } from './lib/registry.mjs';
@@ -36,7 +36,7 @@ for (const t of TOOLS) {
 }
 
 // Only abort the run when nothing refreshed — otherwise commit the sources that
-// did and let the deploy proceed.
+// did. Publication happens separately through a weekly PR.
 if (failures && failures === attempts) {
   console.error(`\nAll ${attempts} source(s) failed.`);
   process.exit(1);

@@ -56,9 +56,10 @@ import StatsDashboard from '@site/src/components/stats/StatsDashboard';
 Download and usage statistics for the Terraform/OpenTofu offering around SAP BTP:
 the providers on the Terraform Registry, the SAP BTP Exporter, and published modules.
 
-Numbers are refreshed daily from the [Terraform Registry](https://registry.terraform.io)
-and GitHub releases. Pick an entry below for its detailed, interactive charts — the
-version and release breakdowns let you choose how many entries to show.
+Numbers are collected daily from the [Terraform Registry](https://registry.terraform.io)
+and GitHub releases, and published weekly after review. Pick an entry below for its
+detailed, interactive charts — the version and release breakdowns let you choose
+how many entries to show.
 
 <StatsDashboard />
 `;
