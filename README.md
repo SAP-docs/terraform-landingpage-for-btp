@@ -8,6 +8,19 @@ This repository serves as a central landing page for all things Terraform and Op
 
 Find a nicely rendered version of this page [here](https://sap-docs.github.io/terraform-landingpage-for-btp/).
 
+## Statistics updates
+
+The statistics workflow collects daily at 02:47 UTC using the code from `main`
+and saves signed data commits on `stats-data`. Keep that branch: it holds daily
+snapshots that have not yet been published. Manual workflow runs collect only.
+
+On Mondays, the workflow opens a separate `stats-weekly-*` snapshot PR into
+`main`. Merge that PR to publish the accumulated daily history. Its branch can
+be deleted after merging; squash and rebase merges are supported. If a weekly
+PR is still open, collection continues but publication waits until a subsequent
+Monday after that PR is merged or closed. The next PR includes all accumulated
+data. Each publication PR stays unchanged while awaiting review.
+
 ## Support, Feedback, Contributing
 
 This project is open to feature requests/suggestions, bug reports etc. via [GitHub issues](https://github.com/SAP-docs/terraform-landingpage-for-btp/issues). Contribution and feedback are encouraged and always welcome. For more information about how to contribute, the project structure, as well as additional contribution information, see our [Contribution Guidelines](CONTRIBUTING.md).

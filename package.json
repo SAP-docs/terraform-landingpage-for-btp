@@ -5,6 +5,7 @@
   "description": "Statistics data fetcher for the Terraform on SAP BTP landing page.",
   "type": "module",
   "scripts": {
+    "test": "node --test .github/scripts/statistics.test.cjs",
     "fetch-stats": "node scripts/fetch-stats.mjs",
     "gen-stats-pages": "node scripts/gen-stats-pages.mjs"
   },
