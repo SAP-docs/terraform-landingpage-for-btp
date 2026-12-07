@@ -89,7 +89,7 @@ Here you find the latest versions of the Terraform providers, Terraform modules 
   <tbody>
     <tr>
       <td><a href="https://github.com/SAP/iac-spec-kit-for-sap-business-ai-platform">IaC Spec Kit for SAP Business AI Platform</a> (<a href="https://sap.github.io/iac-spec-kit-for-sap-business-ai-platform/">docs</a>)</td>
-      <td><a href="https://github.com/SAP/iac-spec-kit-for-sap-business-ai-platform/releases/tag/v0.1.0">v0.1.0</a></td>
+      <td><a href="https://github.com/SAP/iac-spec-kit-for-sap-business-ai-platform/releases/tag/v0.2.0">v0.2.0</a></td>
     </tr>
   </tbody>
 </table>
