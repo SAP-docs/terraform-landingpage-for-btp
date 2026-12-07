@@ -1,6 +1,8 @@
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
+const { policy: contentSecurityPolicy } = require('./src/plugins/content-security-policy');
+
 const config: Config = {
   title: 'Terraform on SAP BTP - Landing Page',
   tagline: 'Central Landing page for all things Terraform on the SAP Business Technology Platform (BTP).',
@@ -28,6 +30,7 @@ const config: Config = {
   },
 
   plugins: [
+    './src/plugins/content-security-policy',
     './src/plugins/init-ui5-theme',
     './src/plugins/load-stats-data',
     [
@@ -71,6 +74,11 @@ const config: Config = {
         disableSwitch: false
       },
       metadata: [
+        // Theme metadata precedes head scripts, including Docusaurus's diagnostic.
+        ...(process.env.NODE_ENV === 'production' ? [{
+          httpEquiv: 'Content-Security-Policy',
+          content: contentSecurityPolicy,
+        }] : []),
         {
           name: 'keywords',
           content: 'sap, btp, terraform, automation, iac, opentofu',
