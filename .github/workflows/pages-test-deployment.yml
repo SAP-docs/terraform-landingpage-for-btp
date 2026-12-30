@@ -20,7 +20,8 @@ jobs:
         run: npm test
       - name: Install dependencies
         working-directory: ./content
-        run: npm ci
+        # PR code is untrusted: do not run dependency lifecycle scripts on the runner.
+        run: npm ci --ignore-scripts
       - name: Test website
         working-directory: ./content
         run: npm test
